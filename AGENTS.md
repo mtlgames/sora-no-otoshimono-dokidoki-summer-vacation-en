@@ -11,7 +11,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Coverage: `python -X utf8 tools/debug/cover.py strings|run|scenes` (logging breakpoint, docstring) then `$SKILL/scripts/textcover.py work/qa/cover work/qa/cover/strings.tsv --waive docs/text_unshown.tsv`.
 - Saves:    `python -X utf8 tools/debug/save.py make NAME [--cheat unlock] [--poke OFF:HEX]` -> work/saves/NAME/ULJM05639SoraOto; `save.py check NAME [--route R]` boots it to the hub.
 - Release:  `python -X utf8 tools/release.py` (xdelta3 -B patch + verify; never publish without the user)
-- Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
+- Clean:    `python -X utf8 "$(python tools/skill.py)/scripts/clean.py"` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths
 - Original ISO: `rom/Sora no Otoshimono - DokiDoki Summer Vacation (Japan).iso` (gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`).
